@@ -6,6 +6,7 @@ import errorHandler from "./middlewares/errorHandler";
 const port = process.env.PORT || 3000;
 const app = express()
 import userRoutes from "./routes/userRoutes"
+import createUserTable from "./data/createUsertable";
 // middlewares
 
 app.use(express.json());
@@ -21,7 +22,7 @@ app.get("/", async (req: Request, res: Response) => {
 
 })
 
-app.use("/api/user", userRoutes)
+app.use("/api/user/v1", userRoutes)
 
 
 
@@ -32,6 +33,8 @@ app.use("/api/user", userRoutes)
 // Error Handler 
 app.use(errorHandler)
 
+// create usertable
+createUserTable()
 
 //server running
 app.listen(port, () => {
